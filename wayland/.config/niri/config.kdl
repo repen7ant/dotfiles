@@ -294,3 +294,6 @@ binds {
 
 include "./colors.kdl"
 
+debug {
+    deactivate-unfocused-windows
+}
