@@ -65,3 +65,28 @@ function dc() {
 alias up="dc up -d"
 alias down="dc down"
 alias logs="dc logs -f"
+
+splitcue() {
+    for cue in "$@"; do
+        d=$(dirname "$cue")
+        mapfile -t flacs < <(find "$d" -maxdepth 1 -iname '*.flac' ! -name '[0-9][0-9] - *')
+        [ ${#flacs[@]} -ne 1 ] && {
+            echo "skip: $cue"
+            continue
+        }
+        f=${flacs[0]}
+        if file -b "$cue" | grep -q UTF-16; then
+            enc=UTF-16
+        elif iconv -f UTF-8 -t UTF-8 "$cue" &>/dev/null; then
+            enc=UTF-8
+        else enc=CP1251; fi
+        c=$(mktemp)
+        iconv -f $enc -t UTF-8 "$cue" | sed 's/^\xEF\xBB\xBF//; s/\r$//' >"$c"
+        shnsplit -O always -f "$c" -o "flac flac --ignore-chunk-sizes -s -o %f -" -t "%n - %t" -d "$d" "$f" &&
+            rm -f "$d"/00\ -\ pregap.flac &&
+            cuetag.sh "$c" "$d"/[0-9][0-9]\ -\ *.flac &&
+            rm "$f" "$cue"
+        rm -f "$c"
+    done
+}
+shopt -s globstar
