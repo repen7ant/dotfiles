@@ -24,6 +24,14 @@ if vim.env.SSH_TTY then
 end
 vim.o.wrap = false
 vim.o.linebreak = true
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
+  callback = function()
+    vim.opt_local.breakindent = true
+    vim.opt_local.breakindentopt = 'list:-1'
+  end,
+})
 vim.o.mouse = 'a'
 vim.o.autoindent = true
 vim.o.ignorecase = true

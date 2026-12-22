@@ -24,7 +24,7 @@ return {
     }
 
     local sources = {
-      diagnostics.checkmake,
+      diagnostics.checkmake.with { ignore_stderr = true },
       formatting.prettier.with { filetypes = { 'html', 'json', 'yaml', 'markdown' } },
       formatting.stylua,
       formatting.shfmt.with { args = { '-i', '4' } },
