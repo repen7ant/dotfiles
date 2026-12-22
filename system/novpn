@@ -1,0 +1,3 @@
+#!/bin/bash
+mapfile -d '' vars < <(env -0)
+exec /usr/local/lib/novpn/setpriv --regid novpn --keep-groups -- env -- "${vars[@]}" "$@"

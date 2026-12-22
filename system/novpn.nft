@@ -1,0 +1,13 @@
+destroy table inet novpn
+
+table inet novpn {
+    chain output {
+        type route hook output priority mangle - 10; policy accept;
+        meta skgid "novpn" meta mark set mark | 0x80
+    }
+
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        meta skgid "novpn" oifname != { "lo", "tun0" } masquerade
+    }
+}
