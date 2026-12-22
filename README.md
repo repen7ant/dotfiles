@@ -5,7 +5,9 @@ Personal configuration files, managed with GNU Stow. Split into modules to switc
 ## Prerequisites
 
 ```bash
-sudo pacman -S git stow
+sudo pacman -S --needed git stow base-devel
+git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
+cd /tmp/yay-bin && makepkg -si
 ```
 
 ## Installation
@@ -42,6 +44,30 @@ cd ~/dotfiles/xorg
 stow -t ~ *
 ```
 
+### System (VPN toggle)
+
+Root-owned copies, so the bar can switch VPN without a password:
+
+```bash
+cd ~/dotfiles/system
+sudo install -m755 vpn-toggle /usr/local/bin/vpn-toggle
+sudo visudo -cf vpn-toggle.sudoers && sudo install -m440 vpn-toggle.sudoers /etc/sudoers.d/vpn-toggle
+```
+
+### System (bypass v2rayA)
+
+`novpn <command>` runs a program outside v2rayA (Steam launch options: `novpn %command%`):
+
+```bash
+cd ~/dotfiles/system
+sudo groupadd -f novpn && sudo gpasswd -a $USER novpn
+sudo install -m755 novpn /usr/local/bin/novpn
+sudo install -Dm2755 -o root -g novpn /usr/bin/setpriv /usr/local/lib/novpn/setpriv
+sudo install -Dm644 novpn.nft /etc/nftables.d/novpn.nft
+sudo install -m644 novpn.service /etc/systemd/system/novpn.service
+sudo systemctl enable --now novpn
+```
+
 ## Troubleshooting
 
 **Conflict error** — target already exists:
@@ -65,5 +91,5 @@ stow -t ~ -D wayland
 ## Packages
 
 ```bash
-yay -S --needed discord dbeaver gimp github-desktop-bin helium-browser-bin libreoffice-still moonlight-qt qbittorrent telegram-desktop torbrowser-launcher virt-manager v2raya waypaper picard gpu-screen-recorder-ui fuzzel 7zip btop cmatrix cuetools fastfetch fd fzf less mpv neovim nmap ripgrep rsync shntool speedtest-cli tree unzip wget wl-clipboard yazi zip zoxide tailscale gpu-screen-recorder stow starship cmake composer docker docker-buildx docker-compose go jdk17-openjdk jdk21-openjdk kitty npm python-uv ruff git tree-sitter-cli niri swaybg wlsunset quickshell upower power-profiles-daemon mpd libvirt qemu-full ly pavucontrol pipewire-pulse
+yay -S --needed discord dbeaver gimp github-desktop-bin helium-browser-bin libreoffice-still feishin prismlauncher qbittorrent telegram-desktop torbrowser-launcher virt-manager v2raya waypaper picard gpu-screen-recorder-ui fuzzel 7zip btop cmatrix cuetools fastfetch fd fzf less mpv neovim nmap ripgrep rsync shntool speedtest-cli tree unzip wget wl-clipboard yazi zip zoxide openssh tailscale gpu-screen-recorder stow starship cmake composer docker docker-buildx docker-compose go jdk17-openjdk jdk21-openjdk kitty npm python-uv ruff git tree-sitter-cli niri xwayland-satellite xdg-desktop-portal-gnome gnome-keyring playerctl swaybg wlsunset quickshell upower power-profiles-daemon mpd libvirt qemu-full ly pavucontrol pipewire-pulse rtkit networkmanager amneziawg-tools amneziawg-go openresolv dnsmasq openbsd-netcat ttf-jetbrains-mono-nerd noto-fonts-cjk noto-fonts-emoji bibata-cursor-theme-bin
 ```
