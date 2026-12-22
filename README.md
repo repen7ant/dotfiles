@@ -68,6 +68,24 @@ sudo install -m644 novpn.service /etc/systemd/system/novpn.service
 sudo systemctl enable --now novpn
 ```
 
+### System (niri cursor fix)
+
+Patched niri, so OBS doesn't keep a stale cursor on stream (e.g. after closing the inventory in a game):
+
+```bash
+cd ~/dotfiles/system/niri-cursor-fix
+makepkg -si
+```
+
+`pacman -Syu` replaces it with the unpatched niri when Arch updates it. To rebuild for the new version, set `pkgver` in `PKGBUILD`, then:
+
+```bash
+sudo pacman -S --needed pacman-contrib
+cd ~/dotfiles/system/niri-cursor-fix
+updpkgsums
+makepkg -si
+```
+
 ## Troubleshooting
 
 **Conflict error** — target already exists:
