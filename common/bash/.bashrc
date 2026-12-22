@@ -66,6 +66,8 @@ alias up="dc up -d"
 alias down="dc down"
 alias logs="dc logs -f"
 
+alias vpn="sudo /usr/local/bin/vpn-toggle"
+
 splitcue() {
     for cue in "$@"; do
         d=$(dirname "$cue")
@@ -89,4 +91,36 @@ splitcue() {
         rm -f "$c"
     done
 }
+
+golive() {
+    local yt=gYOf9aBVIVo
+    ({
+        declare -A seen
+        timeout 30 niri msg -j event-stream |
+            jq --unbuffered -r '.WindowOpenedOrChanged.window // empty
+                | ((.app_id // "") | ascii_downcase) as $a
+                | (if $a | test("prismlauncher") then 1
+                   elif $a | test("^(com\\.obsproject\\.studio|obs)$") then 3
+                   elif $a | test("feishin") then 4
+                   else empty end) as $ws
+                | "\(.id) \($ws)"' |
+            while read -r id ws; do
+                [ -n "${seen[$id]}" ] && continue
+                seen[$id]=1
+                niri msg action move-window-to-workspace --window-id "$id" --focus false "$ws"
+            done
+    } &>/dev/null &)
+    for app in prismlauncher obs feishin; do
+        setsid -f "$app" &>/dev/null
+    done
+    setsid -f helium-browser --new-window \
+        https://dashboard.twitch.tv/u/emrysmaybe/stream-manager \
+        "https://studio.youtube.com/video/$yt/livestreaming" \
+        https://www.twitch.tv/popout/emrysmaybe/chat \
+        "https://studio.youtube.com/live_chat?is_popout=1&v=$yt" &>/dev/null
+}
 shopt -s globstar
+
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --icons --git --group-directories-first'
+alias lt='eza -T -L 2 --icons'
