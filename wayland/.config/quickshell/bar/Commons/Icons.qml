@@ -20,6 +20,8 @@ Singleton {
     "wifi":         "\u{eb52}",
     "wifi-off":     "\u{ecfa}",
     "ethernet":     "\u{eccc}",
+    "shield-lock":  "\u{ed58}",
+    "shield-off":   "\u{ecf8}",
     "battery-1":          "\u{ea2f}",
     "battery-2":          "\u{ea30}",
     "battery-3":          "\u{ea31}",

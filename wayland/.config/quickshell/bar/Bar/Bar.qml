@@ -37,7 +37,8 @@ Scope {
 
       Row {
         id: right
-        anchors { right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: Theme.gap }
+        // multiple of 4 so tray icons land on whole pixels at scale 1.25
+        anchors { right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: 8 }
         spacing: Theme.gap
 
         // Every widget here is a fixed size except the network SSID, so the
@@ -48,7 +49,7 @@ Scope {
 
         readonly property real netLabelBudget:
           panel.width - power.x - power.width - Theme.gap * 2
-          - slot(bell) - slot(kb) - slot(sys)
+          - slot(bell) - slot(kb) - slot(sys) - slot(vpn)
           - slot(volPill) - slot(briPill) - slot(bat) - slot(tray)
           - net.chromeWidth
 
@@ -62,6 +63,7 @@ Scope {
           labelMaxWidth: right.netLabelBudget < 32 ? 0
                        : Math.min(180, Math.floor(right.netLabelBudget))
         }
+        VpnToggle { id: vpn }
         Volume { id: volPill }
         Brightness { id: briPill }
         Battery { id: bat }

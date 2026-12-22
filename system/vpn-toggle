@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+
+if systemctl is-active --quiet awg-quick@fi-pc; then
+    systemctl -q disable --now awg-quick@fi-pc
+    systemctl -q enable --now v2raya
+    echo v2raya
+else
+    systemctl -q disable --now v2raya
+    systemctl -q enable --now awg-quick@fi-pc
+    echo amnezia
+fi
