@@ -1,0 +1,7 @@
+[Unit]
+Description=Delete old Minecraft Ranked and RSG saves
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/find %h/.local/share/PrismLauncher/instances/Ranked/minecraft/saves -mindepth 1 -maxdepth 1 -type d -name "New World*" -mmin +60 -exec rm -rf {} +
+ExecStart=/usr/bin/find %h/.local/share/PrismLauncher/instances/RSG/minecraft/saves -mindepth 1 -maxdepth 1 -type d -name "Random Speedrun #*" -mmin +60 -exec rm -rf {} +
