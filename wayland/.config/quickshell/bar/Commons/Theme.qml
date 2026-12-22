@@ -8,8 +8,8 @@ Singleton {
   id: root
 
   readonly property int  barHeight: 30
-  readonly property int  fontSize:  13
-  readonly property int  iconSize:  17
+  readonly property int  fontSize:  15
+  readonly property int  iconSize:  19
   readonly property string fontFamily: "JetBrainsMono Nerd Font"
   readonly property int  radius:    10
   readonly property int  gap:       6

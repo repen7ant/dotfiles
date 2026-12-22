@@ -6,7 +6,7 @@ import qs.Commons
 Row {
   id: root
 
-  spacing: Theme.gap
+  spacing: 8
   anchors.verticalCenter: parent ? parent.verticalCenter : undefined
 
   Repeater {
@@ -15,21 +15,23 @@ Row {
     delegate: Item {
       id: entry
       required property var modelData
-      readonly property int sz: 18
+      readonly property int sz: 20
       implicitWidth: sz
       implicitHeight: sz
       anchors.verticalCenter: parent.verticalCenter
 
       Image {
         anchors.centerIn: parent
+        // puts the icon on whole pixels at scale 1.25, otherwise it's blurred
+        anchors.verticalCenterOffset: -1
         width: entry.sz
         height: entry.sz
         source: entry.modelData.icon
-        sourceSize.width: entry.sz * 2
-        sourceSize.height: entry.sz * 2
+        // picks the biggest tray pixmap; the small one gets upscaled and blurry
+        sourceSize.width: 64
+        sourceSize.height: 64
         fillMode: Image.PreserveAspectFit
         smooth: true
-        mipmap: true
       }
 
       QsMenuAnchor {
