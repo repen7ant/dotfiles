@@ -20,6 +20,8 @@ input {
     }
 
     mouse {
+        accel-profile "flat"
+        accel-speed -0.8
     }
 
     trackpoint {
@@ -28,6 +30,11 @@ input {
     }
 
     focus-follows-mouse max-scroll-amount="0%"
+}
+
+output "DP-1" {
+    mode "2560x1440@199.999"
+    scale 1.25
 }
 
 gestures {
@@ -70,14 +77,14 @@ environment {
     GTK_THEME "Adwaita:dark"
     ADW_DEBUG_COLOR_SCHEME "prefer-dark"
     XCURSOR_THEME "Bibata-Modern-Classic"
-    XCURSOR_SIZE "20"
+    XCURSOR_SIZE "16"
     GTK_CURSOR_THEME "Bibata-Modern-Classic"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
 }
 
 cursor {
     xcursor-theme "Bibata-Modern-Classic"
-    xcursor-size 20
+    xcursor-size 16
 }
 
 hotkey-overlay {
@@ -122,6 +129,18 @@ window-rule {
 window-rule {
     match app-id="waypaper"
     open-floating true
+}
+
+window-rule {
+    match app-id="helium"
+    geometry-corner-radius 8
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="waywall"
+    open-fullscreen true
 }
 
 workspace ""
