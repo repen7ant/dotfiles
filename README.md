@@ -37,6 +37,12 @@ cd ~/dotfiles
 stow -t ~ wayland
 ```
 
+Dark theme for the browser and GTK apps (stored in dconf, not in files):
+
+```bash
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+```
+
 **X11 (i3, Polybar, Rofi, Picom, etc.):**
 
 ```bash
