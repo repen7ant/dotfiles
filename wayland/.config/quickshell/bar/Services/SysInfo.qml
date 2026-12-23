@@ -59,9 +59,9 @@ Singleton {
     running: true
     command: ["sh", "-c",
       "for d in /sys/class/hwmon/hwmon*; do " +
-      "  [ \"$(cat $d/name 2>/dev/null)\" = coretemp ] || continue; " +
+      "  case \"$(cat $d/name 2>/dev/null)\" in coretemp|k10temp) ;; *) continue ;; esac; " +
       "  for l in $d/temp*_label; do " +
-      "    [ \"$(cat $l 2>/dev/null)\" = 'Package id 0' ] && { echo \"${l%_label}_input\"; exit 0; }; " +
+      "    case \"$(cat $l 2>/dev/null)\" in 'Package id 0'|Tctl) echo \"${l%_label}_input\"; exit 0 ;; esac; " +
       "  done; " +
       "done; " +
       "for z in /sys/class/thermal/thermal_zone*; do " +
